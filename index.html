@@ -159,7 +159,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <div id="dwrap"><label id="dl">DIFFICULTY</label><div class="seg" id="diff" role="group" aria-labelledby="dl"><button data-d="0">AMATEUR</button><button data-d="1">PRO</button><button data-d="2">WORLD CLASS</button></div></div>
 <div id="mtools" class="abs"><button id="bHelp" class="ib" aria-label="How to play">?</button><button id="bLang" class="ib" aria-label="Commentary language">EN</button><button id="bSound" class="ib" aria-label="Sound" aria-pressed="true"><svg width="28" height="28" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V12H6L10 15.5V4.5L6 8Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path id="sw" d="M13 7.5Q15 10 13 12.5M15.2 5.2Q19 10 15.2 14.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
 <div id="rec" class="abs"></div>
-<div id="build" class="abs">BUILD 13</div>
+<div id="build" class="abs">BUILD 14</div>
 </div>
 
 <div id="teams" class="screen" hidden>
@@ -636,7 +636,7 @@ window.PFK = { VIEW, cam, proj, GOAL_X, GOAL_Y, BALL_R, BD, INK, drawHead };
 /* Game: match flow, rules, input, animation tracks, effects, rendering. Build 3. */
 (function () {
 const $ = id => document.getElementById(id);
-const stage = $('stage'), cv = $('cv'), ctx = cv.getContext('2d');
+const BUILD = 14, stage = $('stage'), cv = $('cv'), ctx = cv.getContext('2d');
 const ACC = '#f2b632';
 let W = 1280, H = 720, SCALE = 1, PORT = false, OX = 0, OY = 0, Q = 1;
 
@@ -1424,7 +1424,7 @@ function tickHud() {
 }
 function setTypeUI() { for (const [id, t] of [['bA', 'curve'], ['bB', 'low'], ['bC', 'chip']]) { const on = K && K.type === t; $(id).classList.toggle('on', on); $(id).setAttribute('aria-pressed', on); } if (K) K.prev = null; $('dot').style.transform = K ? 'translate(' + K.spin[0] * 40 + 'px,' + K.spin[1] * 40 + 'px)' : ''; }
 function gkUI() { const q = K && K.gkQ; for (const b of $('gk').children) b.classList.toggle('on', !!q && +b.dataset.x === q[0] && +b.dataset.y === q[1]); }
-function modeTag() { $('build').textContent = 'BUILD 13 · ' + (window.R3 && R3.ok && G.r3 ? '3D' : '2D') + ' · ' + (Sfx.voxState === 'failed' && voicePath === 'VOICE' ? 'DEVICE VOICE' : voicePath) + (SPR.ok ? ' · ART' : ''); $('gl').hidden = !(window.R3 && R3.ok && G.r3); }
+function modeTag() { $('build').textContent = 'BUILD ' + BUILD + ' · ' + (window.R3 && R3.ok && G.r3 ? '3D' : '2D') + ' · ' + (Sfx.voxState === 'failed' && voicePath === 'VOICE' ? 'DEVICE VOICE' : voicePath) + (SPR.ok ? ' · ART' : ''); $('gl').hidden = !(window.R3 && R3.ok && G.r3); }
 function menuUI() {
   const t = TEAMS[G.team]; $('tnm').textContent = t.n; $('tsh1').setAttribute('fill', t.kit); $('tsh2').setAttribute('fill', t.trim);
   for (const b of $('diff').children) b.setAttribute('aria-pressed', String(+b.dataset.d === G.diff));
@@ -1514,6 +1514,8 @@ requestAnimationFrame(frame);
 // the 3D renderer loads on its own; until it reports ready (or if it never does) the drawn renderer runs
 window.addEventListener('r3ready', () => { try { R3.resize(W, H, Q); R3.textures(texCrowd, texAds); } catch (e) { R3.ok = false; } modeTag(); });
 window.addEventListener('r3lost', modeTag);
+// on the public web address a tablet can keep showing an old copy: ask the server which build is newest and reload once if this one is behind
+if (/github\.io$/.test(location.hostname)) fetch('version.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(v => { if (v.build > BUILD && !new RegExp('[?&]b=' + v.build + '(&|$)').test(location.search)) location.replace(location.pathname + '?b=' + v.build); }).catch(() => { });
 loadSprites();
 window.__g = {
   SPR, G, FX, Sfx, TEAMS, get K() { return K; }, get M() { return M; }, start: startMatch, cup: startCup, menu: goMenu, shoot, gkTap,

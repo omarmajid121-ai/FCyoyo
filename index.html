@@ -160,7 +160,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <div id="dwrap"><label id="dl">DIFFICULTY</label><div class="seg" id="diff" role="group" aria-labelledby="dl"><button data-d="0">AMATEUR</button><button data-d="1">PRO</button><button data-d="2">WORLD CLASS</button></div></div>
 <div id="mtools" class="abs"><button id="bHelp" class="ib" aria-label="How to play">?</button><button id="bLang" class="ib" aria-label="Commentary language">EN</button><button id="bSound" class="ib" aria-label="Sound" aria-pressed="true"><svg width="28" height="28" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V12H6L10 15.5V4.5L6 8Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path id="sw" d="M13 7.5Q15 10 13 12.5M15.2 5.2Q19 10 15.2 14.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
 <div id="rec" class="abs"></div>
-<div id="build" class="abs">BUILD 17</div>
+<div id="build" class="abs">BUILD 18</div>
 </div>
 
 <div id="teams" class="screen" hidden>
@@ -174,7 +174,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <div id="sum" class="screen over" hidden><h2 id="sh"></h2><p id="sp"></p><div class="row"><button id="bAgain" class="cta">PLAY AGAIN</button><button id="bHome" class="ghost">MENU</button></div></div>
 <div id="pause" class="screen over" hidden><h2>Paused</h2><div class="row"><button id="bRes" class="cta">RESUME</button><button id="bRst" class="ghost">RESTART</button><button id="bQuit" class="ghost">MENU</button></div></div>
 <div id="cup" class="screen" hidden><h2 id="cuph">Cup</h2><div id="cupb"></div><div id="cupm"></div><div class="row" style="display:flex;gap:16px"><button id="bCupGo" class="cta">PLAY</button><button id="bCupQuit" class="ghost">MENU</button></div></div>
-<div id="tut" class="screen" hidden><div id="tutc"><small id="tutn"></small><p id="tutp"></p><div class="row"><button id="bTutSkip" class="ghost">SKIP</button><button id="bTutNext" class="cta">NEXT</button></div><small style="letter-spacing:0;color:var(--soft);font-weight:500;font-size:15px">English commentary voice: Kokoro TTS, Apache 2.0. Arabic commentary voice: Piper, Kareem. All other sound is generated.</small></div></div>
+<div id="tut" class="screen" hidden><div id="tutc"><small id="tutn"></small><p id="tutp"></p><div class="row"><button id="bTutSkip" class="ghost">SKIP</button><button id="bTutNext" class="cta">NEXT</button></div><small style="letter-spacing:0;color:var(--soft);font-weight:500;font-size:15px">English commentary voice: Kokoro TTS, Apache 2.0. All other sound is generated.</small></div></div>
 <div id="err" hidden></div>
 </div>
 <script>
@@ -510,16 +510,16 @@ function drawShadow(ctx, x, z, r, h) {
 }
 
 // ---------- sound: layered and run through a hall reverb so it sits like a stadium, not a beeper ----------
-const VOX_AR = {"you0": [0.0, 4.417], "you1": [4.867, 3.452], "you2": [8.769, 3.046], "cpu0": [12.265, 3.355], "cpu1": [16.07, 3.077], "cpu2": [19.597, 3.081], "fk0@18": [23.128, 5.609], "fk0@19": [29.187, 5.226], "fk0@20": [34.864, 4.952], "fk0@21": [40.266, 5.878], "fk0@22": [46.594, 5.772], "fk0@23": [52.815, 6.04], "fk0@24": [59.306, 5.742], "fk0@25": [65.498, 5.83], "fk0@26": [71.777, 5.643], "fk0@27": [77.87, 5.842], "fk0@28": [84.162, 6.062], "fk1": [90.674, 4.061], "fk2": [95.184, 4.576], "goal0": [100.21, 5.04], "goal1": [105.7, 4.236], "goal2": [110.386, 3.544], "perfect0": [114.38, 4.505], "perfect1": [119.335, 2.555], "save0": [122.34, 3.741], "save1": [126.531, 2.663], "save2": [129.644, 2.538], "over0": [132.632, 3.147], "over1": [136.229, 3.106], "wide0": [139.786, 2.309], "wide1": [142.544, 2.266], "post0": [145.26, 3.581], "block0": [149.291, 2.47], "they0": [152.211, 4.639], "they1": [157.3, 3.985], "mysave0": [161.735, 3.834], "mysave1": [166.02, 2.673], "theymiss0": [169.143, 3.64], "retake0": [173.233, 2.943], "card0": [176.626, 4.486], "dbl0": [181.562, 3.276], "win0": [185.288, 3.241], "lose0": [188.979, 4.389], "champ0": [193.818, 2.314]};
+const VOX_AR = {};
 const VOX = {"you0":[0.0,2.442],"you1":[2.892,2.107],"you2":[5.449,1.772],"cpu0":[7.671,2.635],"cpu1":[10.756,2.091],"cpu2":[13.297,2.191],"fk0@18":[15.939,2.732],"fk0@19":[19.12,2.853],"fk0@20":[22.423,2.715],"fk0@21":[25.588,3.028],"fk0@22":[29.066,3.028],"fk0@23":[32.544,3.047],"fk0@24":[36.04,2.997],"fk0@25":[39.488,3.103],"fk0@26":[43.041,3.048],"fk0@27":[46.539,3.133],"fk0@28":[50.122,2.979],"fk1":[53.551,2.434],"fk2":[56.435,2.381],"goal0":[59.266,1.749],"goal1":[61.465,2.269],"goal2":[64.184,2.038],"perfect0":[66.671,2.454],"perfect1":[69.575,2.14],"save0":[72.164,1.843],"save1":[74.457,1.599],"save2":[76.506,1.594],"over0":[78.55,1.863],"over1":[80.863,2.047],"wide0":[83.36,1.203],"wide1":[85.013,1.771],"post0":[87.234,1.879],"block0":[89.563,1.706],"they0":[91.719,2.763],"they1":[94.933,2.209],"mysave0":[97.591,2.256],"mysave1":[100.297,2.076],"theymiss0":[102.824,1.907],"retake0":[105.181,2.229],"card0":[107.86,3.399],"dbl0":[111.709,2.507],"win0":[114.666,2.003],"lose0":[117.119,2.658],"champ0":[120.227,1.964]};
 const Sfx = {
   ac: null, on: true, master: null, bus: null, crowdGain: null, voxSrc: null, voxState: 'loading', wait: null,
   // one recorded commentary file per language; Arabic is fetched the first time it is needed
-  packs: { en: { file: 'voice.b17.mp3', buf: null, raw: null, state: 'idle', busy: false }, ar: { file: 'voice.ar.b17.mp3', buf: null, raw: null, state: 'idle', busy: false } },
+  packs: { en: { file: 'voice.b17.mp3', buf: null, raw: null, state: 'idle', busy: false } },
   preload(lang) { lang = lang || 'en'; const p = this.packs[lang]; if (!p || p.state !== 'idle') return; p.state = 'loading'; fetch(p.file).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => { p.raw = b; this.decode(lang); }).catch(() => { p.state = 'failed'; if (lang === 'en') this.voxState = 'failed'; }); },
   decode(lang) {
-    for (const L of lang ? [lang] : ['en', 'ar']) {
-      const p = this.packs[L]; if (!this.ac || !p.raw || p.buf || p.busy) continue; p.busy = true;
+    for (const L of lang ? [lang] : ['en']) {
+      const p = this.packs[L]; if (!p || !this.ac || !p.raw || p.buf || p.busy) continue; p.busy = true;
       const done = b => { p.buf = b; p.state = 'ready'; p.raw = null; if (L === 'en') this.voxState = 'ready'; const w = this.wait; if (w && w.lang === L) { this.wait = null; if (performance.now() - w.t < 2500) this.speak(w.key, w.i, w.d, L); } }, fail = () => { p.state = 'failed'; if (L === 'en') this.voxState = 'failed'; };
       try { const q = this.ac.decodeAudioData(p.raw, done, fail); if (q && q.catch) q.catch(() => { }); } catch (err) { fail(); }
     }
@@ -644,7 +644,7 @@ window.PFK = { VIEW, cam, proj, GOAL_X, GOAL_Y, BALL_R, BD, INK, drawHead };
 /* Game: match flow, rules, input, animation tracks, effects, rendering. Build 3. */
 (function () {
 const $ = id => document.getElementById(id);
-const BUILD = 17, stage = $('stage'), cv = $('cv'), ctx = cv.getContext('2d');
+const BUILD = 18, stage = $('stage'), cv = $('cv'), ctx = cv.getContext('2d');
 const ACC = '#f2b632';
 let W = 1280, H = 720, SCALE = 1, PORT = false, OX = 0, OY = 0, Q = 1;
 
@@ -686,18 +686,18 @@ const SAY = {
     win: ['That is it! You win the shootout!'], lose: ['Heartbreak. The shootout is lost.'], champ: ['Champions! The cup is yours!']
   },
   ar: {
-    you: ['يتقدّم لتنفيذ الركلة. الأعصاب مشدودة!', 'نفَس عميق. أحد عشر مترًا فقط.', 'كل الأنظار على نقطة الجزاء!'],
-    cpu: ['الآن الدور على حارسك ليصمد!', 'الضغط الآن على الطرف الآخر.', 'هل يقرأ حارسك هذه الركلة؟'],
-    fk: ['{d} مترًا عن المرمى. هذه مسافته المفضلة!', 'الحائط جاهز، وهو واثق من نفسه.', 'مسافة بعيدة، لكن راقبوا انحناء الكرة!'],
-    goal: ['غووووول! غووووول! يا سلام! في الزاوية تمامًا!', 'يا الله! يا الله! يا لها من تسديدة! لا فرصة للحارس!', 'هدف! هدف! هدف! في الشباك بكل برود أعصاب!'],
-    perfect: ['ما هذا! ما هذا! تسديدة مثالية لا تُصدّ ولا تُردّ!', 'صاروخ! صاروخ! صاروخ بوجه القدم!'],
-    save: ['لا! لا! لا! الحارس يقول كلمته! تصدٍّ رائع!', 'يا له من حارس! يحرمه من الهدف!', 'يدان من حديد! يدان من حديد!'],
-    over: ['فوق العارضة! يا خسارة! قوة زائدة!', 'عالية! عالية جدًا! سيندم عليها!'], wide: ['خارج المرمى! بجوار القائم!', 'يا خسارة! كانت قريبة جدًا!'],
-    post: ['القائم! القائم يقول لا! كانت قريبة جدًا!'], block: ['في الحائط! الحائط يتصدى!'],
-    they: ['هدف للخصم. لم يكن بوسع الحارس شيء.', 'يضعها الخصم في الشباك. يا للأسف.'],
-    mysave: ['حارسك! حارسك يتصدى! يا سلام! لحظة حاسمة!', 'تصدٍّ خرافي من حارسك! عملاق!'], theymiss: ['يضيّعون! يضيّعون! الباب مفتوح أمامك!'],
-    retake: ['الحكم يأمر بإعادة الركلة.'], card: ['بطاقة صفراء للحارس، وتُعاد الركلة.'], dbl: ['لمس الكرة مرتين. لا هدف.'],
-    win: ['انتهت! انتهت! فزت بركلات الترجيح! مبروك!'], lose: ['خسارة مؤلمة. ضاعت ركلات الترجيح.'], champ: ['أبطال! أبطال! الكأس لك! يا سلام!']
+    you: ['يتقدّم للكرة... والحارس يحاول يقرأ الزاوية.', 'ياخذ نفَس عميق... أحد عشر متر بس.', 'كل العيون على نقطة الجزاء!'],
+    cpu: ['الدور الآن على حارسك... اثبت يا بطل!', 'الضغط كله عليهم الآن.', 'يا ترى... حارسك يقرأها؟'],
+    fk: ['{d} متر عن المرمى... مسافته المفضّلة!', 'الحائط جاهز... وهو واثق من نفسه.', 'بعيدة شوي... بس انتبهوا للكرة لمّا تلف!'],
+    goal: ['غووووول! يا سلام عليك! في الزاوية!', 'الله الله الله! تسديدة ولا أروع!', 'غووول! الحارس في جهة والكرة في جهة!'],
+    perfect: ['يا سلام! ضربها صح... ما تنصدّ!', 'صاروخ! صاروخ أرض جو!'],
+    save: ['لا لا لا! الحارس موجود! تصدّي كبير!', 'يا حارس يا كبير! حرمه من الهدف!', 'إيدين من حديد!'],
+    over: ['فوق العارضة! زادها قوة!', 'عالية... عالية كثير! راح يندم عليها.'], wide: ['برّا! جنب القائم!', 'يا خسارة! كانت قريبة!'],
+    post: ['القائم! القائم يقول لا!'], block: ['في الحائط! الحائط قام بالواجب.'],
+    they: ['هدف عليك... ما كان بيد الحارس شيء.', 'سجّلوها... الله يعوّض.'],
+    mysave: ['حارسك! يا سلام على حارسك! تصدّي في وقته!', 'عملاق! حارسك عملاق!'], theymiss: ['ضيّعوها! الفرصة قدّامك الآن!'],
+    retake: ['الحكم يطلب إعادة الركلة.'], card: ['بطاقة صفراء للحارس... والركلة تنعاد.'], dbl: ['لمس الكرة مرتين... الهدف ما يُحتسب.'],
+    win: ['خلصت! فزت بركلات الترجيح! مبروك!'], lose: ['خسارة صعبة... راحت ركلات الترجيح.'], champ: ['أبطال! الكأس لك! ألف مبروك!']
   }
 };
 const TUT = {
@@ -908,6 +908,7 @@ function say(key, rep) {
   const L = SAY[G.lang] || SAY.en, arr = L[key] || SAY.en[key], i = (Math.random() * arr.length) | 0; let t = arr[i]; if (rep) for (const r in rep) t = t.replace('{' + r + '}', rep[r]);
   const el = $('capt'); el.textContent = t; el.dir = G.lang === 'ar' ? 'rtl' : 'ltr'; if (!G.sound) return;
   if (key === 'you' || key === 'cpu' || key === 'fk') Sfx.cue('step');
+  if (G.lang === 'ar') { Sfx.hush(); voicePath = 'CAPTIONS'; modeTag(); return; }   // Arabic is captions and stadium sound only: no computer voice
   if (Sfx.speak(key, i, rep && rep.d, G.lang)) { voicePath = 'VOICE'; modeTag(); return; }
   voicePath = TTS ? 'CLAUDE VOICE' : 'DEVICE VOICE'; modeTag();
   if (TTS) { try { TTS.speak(t, { voice: 'rounded', rate: 1.15, language: G.lang === 'ar' ? 'ar' : 'en' }).catch(() => { }); } catch (e) { } } else Sfx.say(t, G.lang);

@@ -59,6 +59,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 #bA{right:210px;bottom:50px;width:104px;height:104px}
 #bB{right:180px;bottom:170px;width:104px;height:104px}
 #bC{right:56px;bottom:204px;width:104px;height:104px}
+#ld{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;padding:10px 26px;border-radius:999px;background:rgba(30,24,19,.92);color:#fff;font-size:24px;font-weight:600;white-space:nowrap;pointer-events:none}#ld[hidden]{display:none}
 #hint{left:50%;bottom:14px;transform:translateX(-50%);padding:5px 18px;border-radius:999px;background:var(--panel);font-size:20px;font-weight:500;white-space:nowrap}
 .screen{position:absolute;left:0;top:0;right:0;bottom:0}
 #menu{background:linear-gradient(90deg,rgba(30,24,19,.92) 0,rgba(30,24,19,.7) 46%,rgba(30,24,19,.15) 100%)}
@@ -126,7 +127,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <body>
 <div id="stage">
 <canvas id="gl" hidden></canvas>
-<canvas id="cv"></canvas><div id="gr1" class="gr"></div><div id="gr2" class="gr"></div><div id="gr3" class="gr"></div>
+<canvas id="cv"></canvas><div id="gr1" class="gr"></div><div id="gr2" class="gr"></div><div id="gr3" class="gr"></div><div id="ld" hidden>Loading pictures</div>
 
 <div id="hud" hidden>
 <button id="bPause" class="abs ib" style="left:24px;top:20px" aria-label="Pause"><svg width="26" height="26" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3V15M13 3V15" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button>
@@ -159,7 +160,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <div id="dwrap"><label id="dl">DIFFICULTY</label><div class="seg" id="diff" role="group" aria-labelledby="dl"><button data-d="0">AMATEUR</button><button data-d="1">PRO</button><button data-d="2">WORLD CLASS</button></div></div>
 <div id="mtools" class="abs"><button id="bHelp" class="ib" aria-label="How to play">?</button><button id="bLang" class="ib" aria-label="Commentary language">EN</button><button id="bSound" class="ib" aria-label="Sound" aria-pressed="true"><svg width="28" height="28" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V12H6L10 15.5V4.5L6 8Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path id="sw" d="M13 7.5Q15 10 13 12.5M15.2 5.2Q19 10 15.2 14.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
 <div id="rec" class="abs"></div>
-<div id="build" class="abs">BUILD 16</div>
+<div id="build" class="abs">BUILD 17</div>
 </div>
 
 <div id="teams" class="screen" hidden>
@@ -514,7 +515,7 @@ const VOX = {"you0":[0.0,2.442],"you1":[2.892,2.107],"you2":[5.449,1.772],"cpu0"
 const Sfx = {
   ac: null, on: true, master: null, bus: null, crowdGain: null, voxSrc: null, voxState: 'loading', wait: null,
   // one recorded commentary file per language; Arabic is fetched the first time it is needed
-  packs: { en: { file: 'voice.b13.mp3', buf: null, raw: null, state: 'idle', busy: false }, ar: { file: 'voice.ar.b16.mp3', buf: null, raw: null, state: 'idle', busy: false } },
+  packs: { en: { file: 'voice.b17.mp3', buf: null, raw: null, state: 'idle', busy: false }, ar: { file: 'voice.ar.b17.mp3', buf: null, raw: null, state: 'idle', busy: false } },
   preload(lang) { lang = lang || 'en'; const p = this.packs[lang]; if (!p || p.state !== 'idle') return; p.state = 'loading'; fetch(p.file).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => { p.raw = b; this.decode(lang); }).catch(() => { p.state = 'failed'; if (lang === 'en') this.voxState = 'failed'; }); },
   decode(lang) {
     for (const L of lang ? [lang] : ['en', 'ar']) {
@@ -643,7 +644,7 @@ window.PFK = { VIEW, cam, proj, GOAL_X, GOAL_Y, BALL_R, BD, INK, drawHead };
 /* Game: match flow, rules, input, animation tracks, effects, rendering. Build 3. */
 (function () {
 const $ = id => document.getElementById(id);
-const BUILD = 16, stage = $('stage'), cv = $('cv'), ctx = cv.getContext('2d');
+const BUILD = 17, stage = $('stage'), cv = $('cv'), ctx = cv.getContext('2d');
 const ACC = '#f2b632';
 let W = 1280, H = 720, SCALE = 1, PORT = false, OX = 0, OY = 0, Q = 1;
 
@@ -914,6 +915,7 @@ function say(key, rep) {
 
 // ---------- match ----------
 function startMatch(mode, o) {
+  if (!artReady(() => startMatch(mode, o))) return;
   o = o || {}; let opp = o.opp; if (opp == null) { opp = (Math.random() * TEAMS.length) | 0; if (opp === G.team) opp = (opp + 1) % TEAMS.length; }
   M = { mode, opp, cup: !!o.cup, two: mode === 'two', you: [], cpu: [], res: [], spots: [], warn: { you: 0, cpu: 0 } };
   if (mode === 'fk') for (const d of [20, 23, 18, 26, 21]) M.spots.push([Math.round((rng() * 2 - 1) * 7) || 0, d, Math.round((rng() * 2 - 1) * 5) || 0]);
@@ -1300,8 +1302,17 @@ function drawSprite(c2, set, st, fi, pt, o) {
     if (o.flip) c2.scale(-1, 1); if (o.rot) c2.rotate(o.rot); c2.drawImage(c, 0, 0, f.r[2], f.r[3], -ax * s, -ay * s, f.r[2] * s, f.r[3] * s); c2.restore(); return true;
   } catch (e) { SPR.ok = false; G.errors.push('art: ' + e.message); modeTag(); return false; }
 }
+// The painted pictures come first: a match does not start until they are in, so the plain fallback drawings are only ever seen if the pictures cannot be fetched at all.
+let pendingStart = null;
+function artDone() { $('ld').hidden = true; modeTag(); Sfx.preload(G.lang); if (pendingStart) { const f = pendingStart; pendingStart = null; f(); } }
+function artReady(fn) { if (SPR.ok || SPR.gave || G.manual) return true; pendingStart = fn; $('ld').hidden = false; return false; }
 function loadSprites() {
-  const names = Object.keys(SPR_META); for (const k of names) { const im = new Image(); im.onload = () => { SPR.sets[k] = im; if (++SPR.n === names.length) { SPR.ok = true; modeTag(); } }; im.src = SPR_META[k].file; }
+  const names = Object.keys(SPR_META), ld = $('ld'), show = () => { ld.textContent = 'Loading pictures ' + SPR.n + '/' + names.length; }; show(); ld.hidden = false;
+  const get = (k, again) => { const im = new Image(); im.onload = () => { SPR.sets[k] = im; SPR.n++; show(); if (SPR.n === names.length) { SPR.ok = true; artDone(); } };
+    im.onerror = () => { if (!again) setTimeout(() => get(k, true), 1500); else if (!SPR.gave) { SPR.gave = true; G.errors.push('art: could not load ' + k); artDone(); } }; im.src = SPR_META[k].file + (again ? '?r=1' : ''); };
+  if (!names.length) { SPR.gave = true; artDone(); return; }
+  names.forEach(k => get(k, false));
+  setTimeout(() => { if (!SPR.ok && !SPR.gave) { SPR.gave = true; artDone(); ld.hidden = false; ld.textContent = 'Slow connection: pictures still loading'; setTimeout(() => { ld.hidden = true; }, 4000); } }, 30000);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { SPR.cache = {}; SPR.order = []; });
 }
 function kickerSprite(kk, tint, shadow) {
@@ -1486,7 +1497,7 @@ function bind() {
   for (const [id, f] of [['c1', 'kit'], ['c2', 'trim'], ['c3', 'shorts']]) $(id).addEventListener('input', () => { const v = $(id).value; if (HEX.test(v)) { const t = TEAMS[G.team]; t[f] = v; kitFix(t); const b = $('tgrid').children[G.team]; if (b) { const ps = b.querySelectorAll('path'); ps[0].setAttribute('fill', t.kit); ps[1].setAttribute('fill', t.trim); } } });
   for (const b of $('diff').children) b.addEventListener('click', () => { G.diff = +b.dataset.d; menuUI(); Store.save(); });
   $('bSound').addEventListener('click', () => { G.sound = !G.sound; Sfx.setOn(G.sound); if (!G.sound && TTS) { try { TTS.stop(); } catch (e) { } } menuUI(); Store.save(); });
-  $('bLang').addEventListener('click', () => { G.lang = G.lang === 'en' ? 'ar' : 'en'; if (G.lang === 'ar') Sfx.preload('ar'); menuUI(); Store.save(); });
+  $('bLang').addEventListener('click', () => { G.lang = G.lang === 'en' ? 'ar' : 'en'; if (SPR.ok || SPR.gave) Sfx.preload(G.lang); menuUI(); Store.save(); });
   $('bHelp').addEventListener('click', () => { tutQ = { steps: TUT.pen.concat(TUT.gk, TUT.fk), i: 0 }; show('tut', true); tutShow(); });
   $('bTutNext').addEventListener('click', () => { if (!tutQ) return; if (++tutQ.i >= tutQ.steps.length) tutClose(); else tutShow(); });
   $('bTutSkip').addEventListener('click', tutClose);
@@ -1515,7 +1526,7 @@ function frame(ts) {
   // slow device: first drop shadows and sharpness, then fall back to the drawn version
   if (window.R3 && R3.ok && G.r3 && raw > 0 && raw < 0.5 && G.t > 4) { perf.n++; if (raw > 0.045) perf.sum++; if (perf.n >= 150) { const slow = perf.sum / perf.n; perf.n = 0; perf.sum = 0; if (slow > 0.7) { if (++perf.stage === 1) R3.lowQuality(); else { G.r3 = false; modeTag(); } } } }
 }
-Store.local(); layout(); buildTex(); bind(); goMenu(); update(0.016); Store.cloud(); Sfx.preload(); if (G.lang === 'ar') Sfx.preload('ar');
+Store.local(); layout(); buildTex(); bind(); goMenu(); update(0.016); Store.cloud();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildTex).catch(() => { });
 requestAnimationFrame(frame);
 // the 3D renderer loads on its own; until it reports ready (or if it never does) the drawn renderer runs

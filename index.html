@@ -159,7 +159,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <div id="dwrap"><label id="dl">DIFFICULTY</label><div class="seg" id="diff" role="group" aria-labelledby="dl"><button data-d="0">AMATEUR</button><button data-d="1">PRO</button><button data-d="2">WORLD CLASS</button></div></div>
 <div id="mtools" class="abs"><button id="bHelp" class="ib" aria-label="How to play">?</button><button id="bLang" class="ib" aria-label="Commentary language">EN</button><button id="bSound" class="ib" aria-label="Sound" aria-pressed="true"><svg width="28" height="28" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V12H6L10 15.5V4.5L6 8Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path id="sw" d="M13 7.5Q15 10 13 12.5M15.2 5.2Q19 10 15.2 14.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
 <div id="rec" class="abs"></div>
-<div id="build" class="abs">BUILD 12</div>
+<div id="build" class="abs">BUILD 13</div>
 </div>
 
 <div id="teams" class="screen" hidden>
@@ -173,7 +173,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <div id="sum" class="screen over" hidden><h2 id="sh"></h2><p id="sp"></p><div class="row"><button id="bAgain" class="cta">PLAY AGAIN</button><button id="bHome" class="ghost">MENU</button></div></div>
 <div id="pause" class="screen over" hidden><h2>Paused</h2><div class="row"><button id="bRes" class="cta">RESUME</button><button id="bRst" class="ghost">RESTART</button><button id="bQuit" class="ghost">MENU</button></div></div>
 <div id="cup" class="screen" hidden><h2 id="cuph">Cup</h2><div id="cupb"></div><div id="cupm"></div><div class="row" style="display:flex;gap:16px"><button id="bCupGo" class="cta">PLAY</button><button id="bCupQuit" class="ghost">MENU</button></div></div>
-<div id="tut" class="screen" hidden><div id="tutc"><small id="tutn"></small><p id="tutp"></p><div class="row"><button id="bTutSkip" class="ghost">SKIP</button><button id="bTutNext" class="cta">NEXT</button></div><small style="letter-spacing:0;color:var(--soft);font-weight:500;font-size:15px">English commentary voice: Piper TTS, LibriTTS voice, CC BY 4.0. All other sound is generated.</small></div></div>
+<div id="tut" class="screen" hidden><div id="tutc"><small id="tutn"></small><p id="tutp"></p><div class="row"><button id="bTutSkip" class="ghost">SKIP</button><button id="bTutNext" class="cta">NEXT</button></div><small style="letter-spacing:0;color:var(--soft);font-weight:500;font-size:15px">English commentary voice: Kokoro TTS, Apache 2.0. All other sound is generated.</small></div></div>
 <div id="err" hidden></div>
 </div>
 <script>
@@ -509,10 +509,10 @@ function drawShadow(ctx, x, z, r, h) {
 }
 
 // ---------- sound: layered and run through a hall reverb so it sits like a stadium, not a beeper ----------
-const VOX = {"you0":[0.0,2.002],"you1":[2.452,1.798],"you2":[4.699,1.267],"cpu0":[6.416,1.914],"cpu1":[8.78,1.487],"cpu2":[10.717,1.474],"fk0@18":[12.641,2.272],"fk0@19":[15.363,2.155],"fk0@20":[17.968,2.31],"fk0@21":[20.728,2.363],"fk0@22":[23.541,2.926],"fk0@23":[26.917,2.733],"fk0@24":[30.1,2.525],"fk0@25":[33.075,2.822],"fk0@26":[36.347,2.927],"fk0@27":[39.724,3.1],"fk0@28":[43.273,3.036],"fk1":[46.759,1.967],"fk2":[49.176,2.296],"goal0":[51.922,1.414],"goal1":[53.786,1.988],"goal2":[56.224,1.632],"perfect0":[58.307,1.856],"perfect1":[60.613,1.76],"save0":[62.823,1.458],"save1":[64.731,1.457],"save2":[66.637,1.238],"over0":[68.325,1.586],"over1":[70.361,1.705],"wide0":[72.516,0.73],"wide1":[73.696,1.435],"post0":[75.581,1.594],"block0":[77.625,1.257],"they0":[79.332,2.236],"they1":[82.018,1.435],"mysave0":[83.904,1.684],"mysave1":[86.038,1.803],"theymiss0":[88.291,1.458],"retake0":[90.199,1.889],"card0":[92.538,2.409],"dbl0":[95.397,1.958],"win0":[97.805,1.657],"lose0":[99.912,2.195],"champ0":[102.557,1.578]};
+const VOX = {"you0":[0.0,2.442],"you1":[2.892,2.107],"you2":[5.449,1.772],"cpu0":[7.671,2.635],"cpu1":[10.756,2.091],"cpu2":[13.297,2.191],"fk0@18":[15.939,2.732],"fk0@19":[19.12,2.853],"fk0@20":[22.423,2.715],"fk0@21":[25.588,3.028],"fk0@22":[29.066,3.028],"fk0@23":[32.544,3.047],"fk0@24":[36.04,2.997],"fk0@25":[39.488,3.103],"fk0@26":[43.041,3.048],"fk0@27":[46.539,3.133],"fk0@28":[50.122,2.979],"fk1":[53.551,2.434],"fk2":[56.435,2.381],"goal0":[59.266,1.749],"goal1":[61.465,2.269],"goal2":[64.184,2.038],"perfect0":[66.671,2.454],"perfect1":[69.575,2.14],"save0":[72.164,1.843],"save1":[74.457,1.599],"save2":[76.506,1.594],"over0":[78.55,1.863],"over1":[80.863,2.047],"wide0":[83.36,1.203],"wide1":[85.013,1.771],"post0":[87.234,1.879],"block0":[89.563,1.706],"they0":[91.719,2.763],"they1":[94.933,2.209],"mysave0":[97.591,2.256],"mysave1":[100.297,2.076],"theymiss0":[102.824,1.907],"retake0":[105.181,2.229],"card0":[107.86,3.399],"dbl0":[111.709,2.507],"win0":[114.666,2.003],"lose0":[117.119,2.658],"champ0":[120.227,1.964]};
 const Sfx = {
   ac: null, on: true, master: null, bus: null, crowdGain: null, vox: null, voxSrc: null, voxState: 'loading', raw: null, wait: null,
-  preload() { fetch('voice.b9.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => { this.raw = b; this.decode(); }).catch(() => { this.voxState = 'failed'; }); },
+  preload() { fetch('voice.b13.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => { this.raw = b; this.decode(); }).catch(() => { this.voxState = 'failed'; }); },
   decode() {
     if (!this.ac || !this.raw || this.vox || this.decoding) return; this.decoding = true; const done = b => { this.vox = b; this.voxState = 'ready'; this.raw = null; const w = this.wait; this.wait = null; if (w && performance.now() - w.t < 2500) this.speak(w.key, w.i, w.d); };
     try { const p = this.ac.decodeAudioData(this.raw, done, () => { this.voxState = 'failed'; }); if (p && p.catch) p.catch(() => { }); } catch (e) { this.voxState = 'failed'; }
@@ -596,6 +596,7 @@ const Sfx = {
     for (const f of fs) for (const det of [-5, 6]) { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det; o.connect(lp); o.start(t); o.stop(t + dur + 0.1); }
   },
   cue(name) {
+    return 0;   // the drum and flute music is switched off: stadium sounds only
     if (!this.ac || !this.on) return 0; this.cues = (this.cues || 0) + 1;
     try {
       const t = this.ac.currentTime + 0.03, N = { A3: 220, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392, A4: 440, C5: 523.25, D5: 587.33, E5: 659.26, F5: 698.46, G5: 783.99, A5: 880, C6: 1046.5, D6: 1174.66 };
@@ -1423,7 +1424,7 @@ function tickHud() {
 }
 function setTypeUI() { for (const [id, t] of [['bA', 'curve'], ['bB', 'low'], ['bC', 'chip']]) { const on = K && K.type === t; $(id).classList.toggle('on', on); $(id).setAttribute('aria-pressed', on); } if (K) K.prev = null; $('dot').style.transform = K ? 'translate(' + K.spin[0] * 40 + 'px,' + K.spin[1] * 40 + 'px)' : ''; }
 function gkUI() { const q = K && K.gkQ; for (const b of $('gk').children) b.classList.toggle('on', !!q && +b.dataset.x === q[0] && +b.dataset.y === q[1]); }
-function modeTag() { $('build').textContent = 'BUILD 12 · ' + (window.R3 && R3.ok && G.r3 ? '3D' : '2D') + ' · ' + (Sfx.voxState === 'failed' && voicePath === 'VOICE' ? 'DEVICE VOICE' : voicePath) + (SPR.ok ? ' · ART' : ''); $('gl').hidden = !(window.R3 && R3.ok && G.r3); }
+function modeTag() { $('build').textContent = 'BUILD 13 · ' + (window.R3 && R3.ok && G.r3 ? '3D' : '2D') + ' · ' + (Sfx.voxState === 'failed' && voicePath === 'VOICE' ? 'DEVICE VOICE' : voicePath) + (SPR.ok ? ' · ART' : ''); $('gl').hidden = !(window.R3 && R3.ok && G.r3); }
 function menuUI() {
   const t = TEAMS[G.team]; $('tnm').textContent = t.n; $('tsh1').setAttribute('fill', t.kit); $('tsh2').setAttribute('fill', t.trim);
   for (const b of $('diff').children) b.setAttribute('aria-pressed', String(+b.dataset.d === G.diff));

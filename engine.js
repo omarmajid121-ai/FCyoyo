@@ -1,0 +1,1 @@
+/* The game lives in index.html. Kept so an old cached page does not fail to load this file. */
